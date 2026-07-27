@@ -17,6 +17,7 @@ nav:
   - Misc:
     - Att hjälpa med: CONTRIBUTING.md
     - Beteendekod: CODE_OF_CONDUCT.md
+    - Lektionskort: lesson_card/README.md
     - Kontakta oss: contact_us.md
     - Skripter: scripts/README.md
     - Att lägga på musik: chapters/0_setup_music/README.md
