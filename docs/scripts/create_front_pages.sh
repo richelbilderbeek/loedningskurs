@@ -16,3 +16,5 @@ cp ../chapters/front_pages/*.* "${build_folder}"
 cd $build_folder || exit 42
 
 pandoc front_page_1.md -o ../../books/front_page_1.pdf
+pandoc front_page_2.md -o ../../books/front_page_2.pdf
+pandoc front_page_3.md -o ../../books/front_page_3.pdf

@@ -2,6 +2,7 @@
 
 # Concatenate all Markdown files first, convert those to one PDF
 
+book_number=1
 build_folder=build
 
 rm -rf build
@@ -35,13 +36,14 @@ cd "${build_folder}" || exit 41
 # Do not cut code blocks
 pandoc README.md -o book.pdf --toc --toc-depth=1 --highlight-style=book_style.theme -V geometry:margin=0.5in
 
-cp book.pdf ../../books/book_1_no_front_page.pdf
+cp book.pdf ../../books/book_${book_number}_no_front_page.pdf
 
 cd ../../books || exit 42
-pdfunite front_page_1.pdf book_1_no_front_page.pdf book_1.pdf
+pdfunite front_page_${book_number}.pdf book_${book_number}_no_front_page.pdf book_${book_number}.pdf
+
 
 # Make booklet
-bookletimposer -a book_1.pdf -o booklet_1.pdf
+bookletimposer -a book_${book_number}.pdf -o booklet_${book_number}.pdf
 
 # Cleanup
-rm book_1_no_front_page.pdf
+rm book_${book_number}_no_front_page.pdf
