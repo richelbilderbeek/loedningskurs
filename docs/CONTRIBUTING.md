@@ -8,7 +8,7 @@ Du kan bidra genom att:
 
 Du kan göra det genom att:
 
-- För frågor kan du [skapa ett ärende](https://github.com/richelbilderbeek/3d_skrivningskurs/issues)
+- För frågor kan du [skapa ett ärende](https://github.com/richelbilderbeek/loedningskurs/issues)
 
 Oavsett vad dessa är skapas de när du klickar på ikonen
 'Edit page' ('Redigera sida') som finns längst upp till höger på varje sida.

@@ -1,16 +1,16 @@
-# 3D skrivningskurs
+# Lödningskurs
 
 <!-- markdownlint-disable MD013 --><!-- Table rows must be put on one line, hence 80 chars is unavoidable -->
 
-[![Check bash style](https://github.com/richelbilderbeek/3d_skrivningskurs/actions/workflows/check_bash_style.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/3d_skrivningskurs/actions/workflows/check_bash_style.yaml)
-[![Check links](https://github.com/richelbilderbeek/3d_skrivningskurs/actions/workflows/check_links.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/3d_skrivningskurs/actions/workflows/check_links.yaml)
-[![Check Markdown](https://github.com/richelbilderbeek/3d_skrivningskurs/actions/workflows/check_markdown.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/3d_skrivningskurs/actions/workflows/check_markdown.yaml)
-[![Create website](https://github.com/richelbilderbeek/3d_skrivningskurs/actions/workflows/create_website.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/3d_skrivningskurs/actions/workflows/create_website.yaml)
+[![Check bash style](https://github.com/richelbilderbeek/loedningskurs/actions/workflows/check_bash_style.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/loedningskurs/actions/workflows/check_bash_style.yaml)
+[![Check links](https://github.com/richelbilderbeek/loedningskurs/actions/workflows/check_links.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/loedningskurs/actions/workflows/check_links.yaml)
+[![Check Markdown](https://github.com/richelbilderbeek/loedningskurs/actions/workflows/check_markdown.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/loedningskurs/actions/workflows/check_markdown.yaml)
+[![Create website](https://github.com/richelbilderbeek/loedningskurs/actions/workflows/create_website.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/loedningskurs/actions/workflows/create_website.yaml)
 [![DOI](https://zenodo.org/badge/1297228185.svg)](https://doi.org/10.5281/zenodo.21810149)
 
 <!-- markdownlint-enable MD013 -->
 
-[Go to our nicely rendered website](https://richelbilderbeek.github.io/3d_skrivningskurs/).
+[Go to our nicely rendered website](https://richelbilderbeek.github.io/loedningskurs/).
 
 - [Contributing](docs/CONTRIBUTING.md)
 
