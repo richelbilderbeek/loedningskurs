@@ -1,0 +1,87 @@
+# Configuration of the Zensical website
+# See https://zensical.org/docs/setup/basics/
+[project]
+site_name = "Lödningskurs"
+site_url = "https://richelbilderbeek.github.io/loedningskurs/"
+repo_url = "https://github.com/uppsala-makerspace/loedningskurs"
+edit_uri = "blob/main/docs/"
+
+nav = [
+  { "Main page" = "index.md" },
+  { "Böcker" = "books/README.md" },
+  { "Kapitel" = [
+      { "Översiktet" = "chapters/README.md" },
+      { "0. Att förbera" = "chapters/0_setup/README.md" },
+      { "1. Din första lödning" = "chapters/1_first_solder/README.md" },
+      { "2. Att löda en Arduino shield" = "chapters/2_solder_arduino_shield/README.md" },
+      { "3. Att löda en bare-bone Arduino" = "chapters/3_solder_bare_bone_arduino/README.md" },
+      { "Förord" = "chapters/foreword/README.md" }
+  ]},
+  { "Misc" = [
+      { "Att hjälpa med" = "CONTRIBUTING.md" },
+      { "Beteendekod" = "CODE_OF_CONDUCT.md" },
+      { "Lektionskort" = "lesson_card/README.md" },
+      { "Kontakta oss" = "contact_us.md" },
+      { "Skripter" = "scripts/README.md" },
+      { "Att lägga på musik" = "chapters/0_setup_music/README.md" }
+  ]}
+]
+
+# Files that are part of the website, but not in the navigation
+not_in_nav = """
+scripts/build/*.md
+chapters/front_pages/*
+"""
+
+[project.theme]
+language = "sv"
+logo = "logo/loedningskurs_logo.png"
+
+features = [
+  "toc.integrate",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.sections",
+  "navigation.path",
+  "navigation.footer",
+  "search.suggest",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "content.action.edit",
+  "content.action.view"
+]
+
+[project.theme.font]
+text = "Lato"
+code = "JetBrains Mono"
+
+[project.theme.palette]
+primary = "black"
+
+[project.markdown_extensions.toc]
+toc_depth = 2
+permalink = true
+permalink_title = "Anchor link to this section for reference"
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.footnotes]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+[project.markdown_extensions.pymdownx.highlight]
+anchor_linenums = true
+[project.markdown_extensions.pymdownx.inlinehilite]
+[project.markdown_extensions.pymdownx.snippets]
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }
+]
+[project.markdown_extensions.pymdownx.keys]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.pymdownx.emoji]
+emoji_index = "zensical.extensions.emoji.twemoji"
+emoji_generator = "zensical.extensions.emoji.to_svg"
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = true
