@@ -6,3 +6,6 @@ site/
 # Zensical website build output
 /site/
 .cache/
+
+# The Zensical theme overrides are needed
+!overrides/*.html
