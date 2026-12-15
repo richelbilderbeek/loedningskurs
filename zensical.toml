@@ -7,6 +7,11 @@ repo_url = "https://github.com/richelbilderbeek/loedningskurs"
 repo_name = "richelbilderbeek/loedningskurs"
 edit_uri = "blob/main/docs/"
 
+# Count visitors per page with GoatCounter, see docs/javascripts/goatcounter.js
+extra_javascript = [
+  "javascripts/goatcounter.js",
+]
+
 nav = [
   { "Main page" = "index.md" },
   { "Böcker" = "books/README.md" },
