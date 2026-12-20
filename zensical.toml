@@ -12,6 +12,11 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# Soldering theme, see docs/stylesheets/soldering.css
+extra_css = [
+  "stylesheets/soldering.css",
+]
+
 nav = [
   { "Main page" = "index.md" },
   { "Böcker" = "books/README.md" },

@@ -1,0 +1,188 @@
+/*
+ * Soldering theme for the Lödningskurs website.
+ *
+ * Ideas used:
+ *  - Header: a green circuit board (solder mask),
+ *    with a soldering iron whose tip glows and lets out a wisp of smoke
+ *  - Tabs: a row of copper pads with shiny solder joints
+ *  - Content background: a faint perfboard (holes with copper rings)
+ *  - Headings: solder joints and copper traces
+ */
+
+:root {
+  --solder-mask-green: #1d5e34;
+  --solder-mask-green-dark: #143f24;
+  --copper: #c87533;
+  --copper-light: #e0a060;
+  --solder-silver: #c9ced3;
+  --iron-tip-hot: #ff5a1f;
+  --perfboard-ring: rgba(200, 117, 51, 0.08);
+  --perfboard-hole: rgba(0, 0, 0, 0.06);
+}
+
+[data-md-color-scheme="slate"] {
+  --perfboard-ring: rgba(224, 160, 96, 0.12);
+  --perfboard-hole: rgba(0, 0, 0, 0.35);
+}
+
+/* Colours used by the theme itself */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--solder-mask-green);
+  --md-primary-fg-color--light: #2a7a46;
+  --md-primary-fg-color--dark: var(--solder-mask-green-dark);
+  --md-accent-fg-color: var(--copper);
+  --md-typeset-a-color: #1f7a42;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: var(--copper-light);
+}
+
+/* Header: a green circuit board with copper traces */
+.md-header {
+  position: relative;
+  background-color: var(--solder-mask-green);
+  background-image:
+    linear-gradient(90deg, transparent 0 58px, rgba(200, 117, 51, 0.25) 58px 60px, transparent 60px),
+    linear-gradient(0deg, transparent 0 14px, rgba(200, 117, 51, 0.25) 14px 16px, transparent 16px);
+  background-size: 140px 100%, 100% 48px;
+}
+
+/* The soldering iron: a silver tip that glows hot */
+.md-header__inner::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  width: 26px;
+  height: 8px;
+  background: linear-gradient(90deg, var(--iron-tip-hot) 0 18%, #9aa0a6 18% 55%, #333 55% 100%);
+  clip-path: polygon(0 50%, 25% 0, 100% 0, 100% 100%, 25% 100%);
+  transform: rotate(-35deg);
+  animation: glow-iron-tip 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* A wisp of smoke from the tip */
+.md-header__inner::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 30px;
+  width: 6px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  filter: blur(2px);
+  animation: rise-smoke 3s ease-in infinite;
+  pointer-events: none;
+}
+
+@keyframes glow-iron-tip {
+  50% { filter: drop-shadow(0 0 4px var(--iron-tip-hot)); }
+}
+
+@keyframes rise-smoke {
+  0% { transform: translate(0, 4px) scale(0.5); opacity: 0; }
+  30% { opacity: 0.7; }
+  100% { transform: translate(-6px, -18px) scale(1.5); opacity: 0; }
+}
+
+/* Tabs: a row of copper pads with solder joints */
+.md-tabs {
+  background-color: var(--solder-mask-green-dark);
+  background-image: radial-gradient(circle at 50% 50%, var(--solder-silver) 0 2.5px, var(--copper) 3px 4.5px, transparent 5px);
+  background-size: 16px 10px;
+  background-position: left bottom;
+  background-repeat: repeat-x;
+  padding-bottom: 6px;
+}
+
+/* Content background: a faint perfboard */
+.md-main {
+  background-image:
+    radial-gradient(circle, var(--perfboard-hole) 0 1.5px, var(--perfboard-ring) 2px 4px, transparent 4.5px);
+  background-size: 25px 25px;
+}
+
+/* h1: a copper trace with solder joints at both ends */
+.md-typeset h1 {
+  font-weight: 700;
+  padding-bottom: 0.5em;
+  background-image:
+    radial-gradient(circle at 6px 50%, var(--solder-silver) 0 4px, var(--copper) 4.5px 6px, transparent 6.5px),
+    radial-gradient(circle at calc(100% - 6px) 50%, var(--solder-silver) 0 4px, var(--copper) 4.5px 6px, transparent 6.5px),
+    linear-gradient(var(--copper), var(--copper));
+  background-size: 100% 14px, 100% 14px, calc(100% - 12px) 4px;
+  background-position: left bottom, left bottom, 6px calc(100% - 5px);
+  background-repeat: no-repeat;
+}
+
+/* h2: a shiny solder joint on a copper pad */
+.md-typeset h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff 0 10%, var(--solder-silver) 25% 55%, var(--copper) 60% 100%);
+  vertical-align: 0.05em;
+}
+
+/* h3: a copper trace */
+.md-typeset h3 {
+  border-left: 0.25em solid var(--copper);
+  padding-left: 0.5em;
+}
+
+/* Code blocks */
+.md-typeset pre > code {
+  border-left: 4px solid var(--copper);
+}
+
+/* Images: on a green circuit board */
+.md-typeset img:not(.twemoji):not([src*="logo"]):not(a img) {
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px var(--solder-mask-green), 0 0 0 5px var(--copper);
+}
+
+/* Footer: the back of the circuit board */
+.md-footer {
+  background-color: var(--solder-mask-green-dark);
+  border-top: 3px solid var(--copper);
+}
+
+/* White letters on the dark header, tabs and footer */
+.md-header,
+.md-header .md-header__title,
+.md-header .md-header__button,
+.md-header .md-source,
+.md-tabs,
+.md-tabs__link,
+.md-footer,
+.md-footer__link,
+.md-footer__title,
+.md-footer__direction,
+.md-footer-meta,
+.md-footer-meta a,
+.md-copyright,
+.md-copyright a,
+html .md-footer-meta.md-typeset a:not(:focus, :hover),
+html .md-footer-meta.md-typeset a {
+  color: #fff;
+}
+
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  color: var(--copper-light);
+  opacity: 1;
+}
+
+/* Respect users that do not want moving things */
+@media (prefers-reduced-motion: reduce) {
+  .md-header__inner::after,
+  .md-header__inner::before { animation: none; }
+  .md-header__inner::before { opacity: 0; }
+}
